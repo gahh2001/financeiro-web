@@ -52,7 +52,7 @@ const CategoriasComparacao: FC<ICategoriasComparacaoProps> = (props: ICategorias
 						label={`Média: ${formatChartAmount(monthlyAverage)}`}
 						labelAlign="end"
 						lineStyle={{ stroke: "#0085FF", strokeDasharray: "6 4", strokeWidth: 2 }}
-						labelStyle={{ fill: "#0085FF", fontSize: 12, fontWeight: "bold" }}
+						labelStyle={{ fill: "#0085FF", fontSize: 12, fontWeight: "bold", stroke: "#2f2f31", strokeWidth: 4, paintOrder: "stroke" }}
 					/>}
 			</BarChart>
 		</div>
