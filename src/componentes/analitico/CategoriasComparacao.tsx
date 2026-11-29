@@ -1,7 +1,8 @@
 import { BarChart } from '@mui/x-charts/BarChart';
+import { ChartsReferenceLine } from '@mui/x-charts/ChartsReferenceLine';
 import { FC } from 'react';
 import { ICategoriasComparacaoProps } from '../../interfaces/ICategoriasComparacaoProps';
-import { amountBarLabel, chartLabelStyle } from '../../utils/ChartUtils';
+import { amountBarLabel, chartLabelStyle, formatChartAmount } from '../../utils/ChartUtils';
 
 const CategoriasComparacao: FC<ICategoriasComparacaoProps> = (props: ICategoriasComparacaoProps) => {
 	const highlightScope = {
@@ -10,6 +11,10 @@ const CategoriasComparacao: FC<ICategoriasComparacaoProps> = (props: ICategorias
 	} as const;
 
 	const series = props.comparacoes?.map((s) => ({ ...s, highlightScope }));
+	const singleSeriesData = props.comparacoes?.length === 1 ? props.comparacoes[0].data : [];
+	const monthlyAverage = singleSeriesData.length
+		? singleSeriesData.reduce((sum, amount) => sum + amount, 0) / singleSeriesData.length
+		: null;
 
 	return (
 		<div className='card'>
@@ -40,7 +45,16 @@ const CategoriasComparacao: FC<ICategoriasComparacaoProps> = (props: ICategorias
 					top: 100,
 					bottom: 25,
 				}}
-			/>
+			>
+				{monthlyAverage !== null &&
+					<ChartsReferenceLine
+						y={monthlyAverage}
+						label={`Média: ${formatChartAmount(monthlyAverage)}`}
+						labelAlign="end"
+						lineStyle={{ stroke: "#0085FF", strokeDasharray: "6 4", strokeWidth: 2 }}
+						labelStyle={{ fill: "#0085FF", fontSize: 12, fontWeight: "bold" }}
+					/>}
+			</BarChart>
 		</div>
 		: <div className='mensagem'>
 			Nenhum registro para este período!
