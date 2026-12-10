@@ -1,7 +1,6 @@
 import { Box, Checkbox, Chip, FormControl, InputLabel, MenuItem, OutlinedInput, Select, SelectChangeEvent, Theme, useTheme } from "@mui/material";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { useAtom } from "jotai";
 import { FC, useEffect, useState } from "react";
 import { accessToken, movementSearchText } from "../../atoms/atom";
@@ -86,35 +85,32 @@ const FiltrosMovimentacoes: FC<FiltrosMovimentacoesProps> = (props: FiltrosMovim
 		<div className="filtros">
 			<div className="filtro">
 				<LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br">
-					<DemoContainer components={['DatePicker']}>
-						<DatePicker
-							sx={{ width: "25vh" }}
-							label="De"
-							disabled={Boolean(searchText)}
-							value={props.dataInicio}
-							defaultValue={props.dataInicio}
-							onChange={(newValue) => props.setDataInicio(newValue)}
-						/>
-					</DemoContainer>
+					<DatePicker
+						label="De"
+						disabled={Boolean(searchText)}
+						value={props.dataInicio}
+						defaultValue={props.dataInicio}
+						onChange={(newValue) => props.setDataInicio(newValue)}
+						slotProps={{ textField: { size: "small", fullWidth: true } }}
+					/>
 				</LocalizationProvider>
 			</div>
 			<div className="filtro">
 				<LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br">
-					<DemoContainer components={['DatePicker']}>
-						<DatePicker
-							sx={{ width: "25vh" }}
-							label="Até"
-							disabled={Boolean(searchText)}
-							value={props.dataFim}
-							defaultValue={props.dataFim}
-							onChange={(newValue) => props.setDataFim(newValue)}
-						/>
-					</DemoContainer>
+					<DatePicker
+						label="Até"
+						disabled={Boolean(searchText)}
+						value={props.dataFim}
+						defaultValue={props.dataFim}
+						onChange={(newValue) => props.setDataFim(newValue)}
+						slotProps={{ textField: { size: "small", fullWidth: true } }}
+					/>
 				</LocalizationProvider>
 			</div>
 			<div className="filtro">
 				<FormControl
-					sx={{ width: "25vh", marginTop: 1 }}
+					fullWidth
+					size="small"
 				>
 					<InputLabel
 						id="demo-simple-select-helper-label"
@@ -150,7 +146,7 @@ const FiltrosMovimentacoes: FC<FiltrosMovimentacoesProps> = (props: FiltrosMovim
 				</FormControl>
 			</div>
 			<div className="filtro">
-				<FormControl className="form-categories" sx={{ width: "25vh", height: "57px", marginTop: 1 }}>
+				<FormControl fullWidth size="small">
 					<InputLabel id="demo-multiple-chip-label">Categorias</InputLabel>
 					<Select
 						size="small"
@@ -162,10 +158,9 @@ const FiltrosMovimentacoes: FC<FiltrosMovimentacoesProps> = (props: FiltrosMovim
 						onChange={handleChangeCategorias}
 						input={<OutlinedInput id="select-multiple-chip" label="Categorias" />}
 						renderValue={(selected) => (
-							<Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-								{selected.map((value) => (
-									<Chip key={value} label={value} />
-								))}
+							<Box sx={{ display: 'flex', flexWrap: 'nowrap', gap: 0.5, overflow: 'hidden' }}>
+								<Chip size="small" label={selected[0]} sx={{ minWidth: 0 }} />
+								{selected.length > 1 && <Chip size="small" label={`+${selected.length - 1}`} />}
 							</Box>
 						)}
 						MenuProps={MenuProps}
