@@ -1,5 +1,8 @@
 @import '../../VariaveisSCSS.scss';
 
+$movement-columns-desktop: 48px repeat(3, minmax(0, 1fr)) 132px;
+$movement-columns-mobile: 32px repeat(3, minmax(0, 1fr)) 100px;
+
 .movimentacoes {
 	width: 100%;
 	display: flex;
@@ -68,21 +71,26 @@
 
 			.headers {
 				height: 5vh;
-				display: flex;
-				justify-content: space-around;
+				display: grid;
+				justify-items: center;
 				color: $color-in-linhas;
 				align-items: center;
 
+				button {
+					min-width: 0;
+					padding: 0.5vh;
+				}
+
 				@media screen and (max-width: 768px) {
 					button {
-						font-size: 1vh;
+						font-size: 1.2vh;
 					}
-					width: 80%;
-					margin-left: 6vh;
+					width: 100%;
+					grid-template-columns: $movement-columns-mobile;
 				}
 				@media screen and (min-width: 768px) {
-					margin-left: 16vh;
-					width: 65%;
+					width: 72%;
+					grid-template-columns: $movement-columns-desktop;
 				}
 
 				svg {
@@ -149,8 +157,8 @@
 		background-color: $fundo-components-light;
 		text-align: center;
 		margin-bottom: 1.5%;
-		display: flex;
-		justify-content: space-around;
+		display: grid;
+		justify-items: center;
 		border-radius: 20px;
 		border: 2px solid $fundo-linhas;
 		box-shadow: 2px 2px 7px 1px $sombras;
@@ -160,15 +168,18 @@
 		@media screen and (min-width: 768px) {
 			font-size: 2.3vh;
 			width: 90%;
+			grid-template-columns: $movement-columns-desktop;
 		}
 		
 		@media screen and (max-width: 768px) {
 			font-size: 1.5vh;
 			width: 100%;
+			grid-template-columns: $movement-columns-mobile;
 		}
 
-		.variavel{
-			width: 20%;
+		.actions {
+			display: flex;
+			justify-content: center;
 		}
 
 		svg {

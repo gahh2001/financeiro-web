@@ -93,6 +93,7 @@ const ListaMovimentacoes: FC<ListaMovimentacaoProps> = (props: ListaMovimentacao
 		movimentacoes.length ?
 		<div className="listagem">
 			<div className="headers">
+				<div/>
 				<Button onClick={() => mudaOrdem("data")}>
 					Data {obtemIconeOdem("data")}
 				</Button>
@@ -103,7 +104,7 @@ const ListaMovimentacoes: FC<ListaMovimentacaoProps> = (props: ListaMovimentacao
 					Valor {obtemIconeOdem("valor")}
 				</Button>
 				<Button >
-					Descrição
+					Ações
 				</Button>
 			</div>
 			{montaMovimentacoes(movimentacoes)}
@@ -235,7 +236,7 @@ const ListaMovimentacoes: FC<ListaMovimentacaoProps> = (props: ListaMovimentacao
 						>
 							{movimentacao.valor.toFixed(2).replace('.', ',')}
 						</p>
-						<div className="icon">
+						<div className="icon actions">
 							<Tooltip
 								title="Ver descrição da movimentação"
 								placement="top"
